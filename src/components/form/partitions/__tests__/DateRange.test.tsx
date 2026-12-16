@@ -1,10 +1,13 @@
 import React from 'react';
 import { addDays, setHours, startOfDay, format } from 'date-fns';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useFormik } from 'formik';
 import { IntlProvider } from 'react-intl';
 import { vi } from 'vitest';
 
 import DateRange from '../DateRange';
+import messages from '../../../../translations/en.json';
+import { defaultValues } from '../../../../utils/entities/event';
 import formatTime from '../../../../utils/formatTime';
 
 const datePickerMock = vi.fn();
@@ -12,11 +15,16 @@ const timePickerMock = vi.fn();
 const printValueMock = vi.fn();
 
 vi.mock('../../fields/DatePicker', () => ({
-  default: (props: Record<string, unknown>) => {
+  default: (
+    props: Record<string, unknown> & {
+      onBlur?: React.FocusEventHandler<HTMLInputElement>;
+    }
+  ) => {
     datePickerMock(props);
     return (
-      <div
+      <input
         data-testid={String(props.id)}
+        onBlur={props.onBlur}
         data-exclude-count={
           Array.isArray(props.excludeDates) ? props.excludeDates.length : 0
         }
@@ -45,31 +53,62 @@ const renderComponent = () => {
   const unavailableDates = [addDays(startOfDay(new Date()), 12)];
 
   return render(
-    <IntlProvider
-      locale="en"
-      messages={{
-        'form.event.partitions.date_range.dayAriaLabelPrefix': 'Day',
-        'form.event.partitions.date_range.timeCaption': 'Time',
-      }}
-    >
+    <IntlProvider locale="en" messages={messages}>
       <DateRange
-        errors={{} as never}
-        handleBlur={vi.fn()}
+        errors={{}}
+        setFieldTouched={vi.fn()}
         handleChange={vi.fn()}
-        touched={{} as never}
+        touched={{}}
         unavailableDates={unavailableDates}
-        values={
-          {
-            start_time: startTime,
-            end_time: endTime,
-          } as never
-        }
+        values={{ ...defaultValues, start_time: startTime, end_time: endTime }}
       />
     </IntlProvider>
   );
 };
 
 describe('<DateRange />', () => {
+  it.each([
+    ['date_range_start_date', 'start_time'],
+    ['date_range_end_date', 'end_time'],
+  ])('marks %s as touched and validates on blur', async (pickerId, field) => {
+    const validate = vi.fn(() => ({}));
+    const Form = () => {
+      const formik = useFormik({
+        initialValues: defaultValues,
+        onSubmit: vi.fn(),
+        validate,
+      });
+
+      return (
+        <>
+          <DateRange
+            errors={formik.errors}
+            handleChange={formik.handleChange}
+            setFieldTouched={formik.setFieldTouched}
+            touched={formik.touched}
+            values={formik.values}
+          />
+          <span data-testid="touched">{JSON.stringify(formik.touched)}</span>
+        </>
+      );
+    };
+
+    render(
+      <IntlProvider locale="en" messages={messages}>
+        <Form />
+      </IntlProvider>
+    );
+
+    fireEvent.blur(screen.getByTestId(pickerId));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('touched')).toHaveTextContent(
+        JSON.stringify({ [field]: true })
+      );
+      expect(validate).toHaveBeenCalled();
+    });
+  });
+
   it('keeps unavailable dates blocked and renders print-only date and time mirrors', () => {
     datePickerMock.mockClear();
     timePickerMock.mockClear();

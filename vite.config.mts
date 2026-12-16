@@ -5,7 +5,7 @@ import { configDefaults, coverageConfigDefaults } from 'vitest/config';
 import path from 'path';
 import { thirdPartyLicenses } from '@city-of-helsinki/license-notices';
 
-import { thirdPartyLicensesConfig } from './scripts/thirdPartyLicenses.config';
+import { thirdPartyLicensesConfig } from './scripts/thirdPartyLicenses.config.mts';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       '@open-city-design': path.resolve(
-        __dirname,
+        import.meta.dirname,
         'node_modules/open-city-design'
       ),
     },

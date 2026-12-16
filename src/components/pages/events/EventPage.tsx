@@ -124,6 +124,7 @@ const EventPage: React.FC<EventPageProps> = ({
     handleSubmit,
     handleChange,
     handleBlur,
+    setFieldTouched,
   } = useFormik({
     validationSchema,
     validateOnChange: false,
@@ -213,6 +214,7 @@ const EventPage: React.FC<EventPageProps> = ({
             values={formValues}
             handleChange={handleChange}
             handleBlur={handleBlur}
+            setFieldTouched={setFieldTouched}
           />
         </div>
         <Row>

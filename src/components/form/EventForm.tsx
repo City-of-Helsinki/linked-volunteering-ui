@@ -3,7 +3,7 @@ import { Row, Col } from 'reactstrap';
 import { FormattedMessage } from 'react-intl';
 import styled from 'styled-components';
 
-import { FormikErrors, FormikTouched } from 'formik';
+import { FormikErrors, FormikHelpers, FormikTouched } from 'formik';
 import Input from './fields/Input';
 import NumericInput from './fields/NumericInput';
 import DateRange from './partitions/DateRange';
@@ -38,6 +38,7 @@ export interface EventFormProps {
       | { target: { id: string; value: unknown } }
   ) => void;
   handleBlur: (_event: React.FocusEvent<HTMLElement>) => void;
+  setFieldTouched: FormikHelpers<Event>['setFieldTouched'];
 }
 
 const EventForm: React.FC<EventFormProps> = ({
@@ -47,6 +48,7 @@ const EventForm: React.FC<EventFormProps> = ({
   handleSubmit,
   handleChange,
   handleBlur,
+  setFieldTouched,
 }) => {
   const addressCoordinates = useAppSelector(addressCoordinatesSelector);
   const selectedAddress = useAppSelector(selectedAddressSelector);
@@ -151,7 +153,7 @@ const EventForm: React.FC<EventFormProps> = ({
           unavailableDates ? unavailableDates.map((date) => new Date(date)) : []
         }
         handleChange={handleChange}
-        handleBlur={handleBlur}
+        setFieldTouched={setFieldTouched}
       />
       <Row>
         <Col sm="12" md={{ size: 8, offset: 1 }}>

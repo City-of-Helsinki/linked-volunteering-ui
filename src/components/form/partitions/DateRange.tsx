@@ -7,7 +7,7 @@ import {
   subDays,
 } from 'date-fns';
 import { fi, sv } from 'date-fns/locale';
-import { FormikErrors, FormikTouched } from 'formik';
+import { FormikErrors, FormikHelpers, FormikTouched } from 'formik';
 import React from 'react';
 import { Event } from '../../../store/types';
 import { registerLocale, setDefaultLocale } from 'react-datepicker';
@@ -39,7 +39,7 @@ interface EventWithDateObjects extends Omit<Event, 'start_time' | 'end_time'> {
 
 interface Props {
   errors: FormikErrors<Event>;
-  handleBlur: (_event: React.FocusEvent<HTMLElement>) => void;
+  setFieldTouched: FormikHelpers<Event>['setFieldTouched'];
   handleChange: (
     event:
       | { target: { id: string; value: unknown } }
@@ -54,7 +54,7 @@ interface Props {
 
 const DateRange: React.FC<Props> = ({
   errors,
-  handleBlur,
+  setFieldTouched,
   handleChange,
   touched,
   unavailableDates,
@@ -92,13 +92,8 @@ const DateRange: React.FC<Props> = ({
       );
     };
 
-  const onBlur = (id: string) => (_: unknown) => {
-    const syntheticEvent = {
-      currentTarget: { id },
-      preventDefault: () => {},
-    } as React.FocusEvent<HTMLElement>;
-
-    handleBlur(syntheticEvent);
+  const onBlur = (id: string) => () => {
+    void setFieldTouched(id, true);
   };
 
   const getDateFormat = (locale: string) => {
