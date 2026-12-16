@@ -8,6 +8,10 @@ import { login } from '../../utils';
 
 test.describe('Manage events', () => {
   test.skip(
+    true,
+    'Two-factor authentication is not yet supported in E2E tests'
+  );
+  test.skip(
     !TEST_USER_EMAIL || !TEST_USER_PASSWORD,
     'No test user credentials provided'
   );
