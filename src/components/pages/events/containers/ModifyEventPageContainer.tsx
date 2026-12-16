@@ -18,7 +18,7 @@ const ModifyEventPageContainer = () => {
   const apiAccessToken = getApiToken();
 
   const handleSubmit = async (values: Event) => {
-    await dispatch(modifyEvent({ event: values, apiAccessToken }));
+    await dispatch(modifyEvent({ event: values, apiAccessToken })).unwrap();
     dispatch(
       addNotification({
         color: 'success',

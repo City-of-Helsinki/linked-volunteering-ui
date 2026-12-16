@@ -10,7 +10,9 @@ shamefullyHoist: true
 overrides:
   'vite': '^8.3.4'
   'picomatch': '4.0.4'
-  '@typescript-eslint/typescript-estree>minimatch': '9.0.7'
+  '@typescript-eslint/typescript-estree>minimatch': '11.0.12'
+  'eslint-plugin-import-x>minimatch': '11.0.12'
+  'eslint-plugin-sonarjs>minimatch': '11.0.12'
 
 allowBuilds:
   '@parcel/watcher': true
