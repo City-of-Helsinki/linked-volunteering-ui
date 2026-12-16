@@ -59,19 +59,17 @@ test.describe('New event', () => {
       .getByPlaceholder('Lisätietoja tarvikkeiden toimittamiseen')
       .fill('Työpajankatu 8');
 
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() + 30);
+    await page.getByLabel('Tapahtuma alkaa').click();
+    await page
+      .getByRole('gridcell', { name: /^Valitse/ })
+      .first()
+      .click();
 
-    const endDate = new Date(startDate);
-    endDate.setDate(endDate.getDate() + 1);
-
-    const formatDate = (date: Date) =>
-      `${String(date.getDate()).padStart(2, '0')}.${String(
-        date.getMonth() + 1
-      ).padStart(2, '0')}.${date.getFullYear()}`;
-
-    await page.getByLabel('Tapahtuma alkaa').fill(formatDate(startDate));
-    await page.getByLabel('Tapahtuma päättyy').fill(formatDate(endDate));
+    await page.getByLabel('Tapahtuma päättyy').click();
+    await page
+      .getByRole('gridcell', { name: /^Valitse/ })
+      .first()
+      .click();
 
     await page.getByPlaceholder('Etunimi').fill('Etunimi');
 
