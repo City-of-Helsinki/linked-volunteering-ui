@@ -207,7 +207,7 @@ importers:
         specifier: ^14.0.0
         version: 14.0.0
       vite:
-        specifier: ^8.3.7
+        specifier: ^8.4.5
         version: 8.4.5(@types/node@24.12.4)(esbuild@0.28.1)(jiti@2.5.1)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.1)
       vite-plugin-svgr:
         specifier: ^4.5.0
