@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.13.2](https://github.com/City-of-Helsinki/linked-volunteering-ui/compare/linked-volunteering-ui-v0.13.1...linked-volunteering-ui-v0.13.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* Handle date blur and failed event saves ([1d081a7](https://github.com/City-of-Helsinki/linked-volunteering-ui/commit/1d081a7bcba80c87dd29d6124ecf92768114c2eb))
+
+
+### Dependencies
+
+* Bump es-toolkit from 1.47.0 to 1.54.0 ([5dc3e51](https://github.com/City-of-Helsinki/linked-volunteering-ui/commit/5dc3e510f4cda843122d676cb10ccd5141b1e7df))
+* Bump parse5 from 8.0.1 to 8.1.1 ([4a38ba1](https://github.com/City-of-Helsinki/linked-volunteering-ui/commit/4a38ba1aa8dcafa13fc7e9f966887595133b276d))
+* Bump vite from 8.3.4 to 8.3.7 ([517d692](https://github.com/City-of-Helsinki/linked-volunteering-ui/commit/517d6929063759491019cea9a58387b6cedafc5c))
+* Patch vulnerable vite Refs: PS-324 ([42234a9](https://github.com/City-of-Helsinki/linked-volunteering-ui/commit/42234a9760bb43ef35e3df99507df2d1226dde60))
+
 ## [0.13.1](https://github.com/City-of-Helsinki/linked-volunteering-ui/compare/linked-volunteering-ui-v0.13.0...linked-volunteering-ui-v0.13.1) (2026-11-18)
 
 
